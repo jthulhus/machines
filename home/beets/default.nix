@@ -1,4 +1,3 @@
-{ pkgs, ... }:
 {
   programs.beets = {
     enable = true;
@@ -10,7 +9,7 @@
     # };
     settings = {
       directory = "~/music";
-      plugins = [ "chroma" "lyrics" ];
+      plugins = [ "chroma" "lyrics" "musicbrainz" ];
       asciify_paths = true;
       max_filename_length = 134;
       "import" = {

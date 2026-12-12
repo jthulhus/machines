@@ -23,8 +23,6 @@
   ] ++ [
     # Sane
     sane-airscan
-    sane-frontends
-    xsane
   ] ++ [
     # Dmenu
     (if config.xserver == "wayland" then dmenu-wayland else dmenu)

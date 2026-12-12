@@ -1,3 +1,3 @@
 {
-  services.trustd.enable = true;
+  services.trustd.enable = false;
 }

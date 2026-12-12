@@ -1497,3 +1497,42 @@ A major mode for editing unison configuration files.
     :init
     (all-the-icons-completion-mode))
 #+end_src
+* Spell checking and grammar
+** Jinx
+Jinx is a spell checker based on Enchant
+#+begin_src emacs-lisp :tangle yes
+  (use-package jinx
+    :hook (emacs-startup . global-jinx-mode)
+    :bind (("M-$" . jinx-correct)
+  	 ("C-M-$" . jinx-languages))
+    :config
+    (add-to-list 'jinx-exclude-faces
+  	       '(typst-ts-mode font-lock-comment-face
+  			       font-lock-constant-face
+  			       font-lock-function-name-face
+  			       font-lock-keyword-face
+  			       font-lock-string-face
+  			       font-lock-type-face
+  			       font-lock-variable-name-face
+  			       typst-ts-markup-raw-blob-face
+  			       typst-ts-markup-raw-block-face
+  			       typst-ts-math-indicator-face)))
+#+end_src
+** Harper
+#+begin_src emacs-lisp :tangle yes
+  (use-package harper-ls
+    :ensure nil
+    :after lsp-mode
+    :config
+    (lsp-register-client
+     (make-lsp-client
+      :new-connection (lsp-stdio-connection '("harper-ls" "--stdio"))
+      :activation-fn (lsp-activate-on "typst")
+      :add-on? t
+      :server-id 'harper-ls
+      :initialization-options
+      '(:harper-ls
+        (:dialect "American"
+         :diagnosticSeverity "hint"
+         :linters (:SpellCheck :json-false))))))
+#+end_src

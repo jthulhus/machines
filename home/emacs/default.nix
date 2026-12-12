@@ -156,6 +156,14 @@
       en
       it
     ]))
-
+    
+    # Jinx
+    enchant
+    (hunspell.withDicts (dicts: with dicts; [
+      en_US
+    ]))
+    
+    # Harper
+    harper
   ];
 }

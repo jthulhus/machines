@@ -13,11 +13,16 @@
       asciify_paths = true;
       max_filename_length = 134;
       "import" = {
-        write = "yes";
-        move = "yes";
+        write = true;
+        move = true;
       };
       paths = {
         default = "%lower{$albumartist}/%lower{$album}%aunique{}/$track.%lower{$title}";
+      };
+      lyrics = {
+        auto = true;
+        sources = [ "lrclib" "musixmatch" "tekstowo" ];
+        synced = true;
       };
     };
   };

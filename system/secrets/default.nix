@@ -10,9 +10,12 @@ in {
     ragenix
   ];
   age = {
-    secrets = mapAttrs' (file: _: { 
+    secrets = mapAttrs' (file: { group ? "root", mode ? "600", ... }: { 
       name = removeSuffix ".age" file;
-      value.file = ../../secrets/${file}; 
+      value = {
+        inherit group mode;
+        file = ../../secrets/${file};
+      };
     }) secrets;
     identityPaths = [
       "/var/lib/rage/${hostname}.priv"

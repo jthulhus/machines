@@ -37,4 +37,37 @@ in {
       rlyeh
     ];
   };
+  "cache-2monad.age" = {
+    script = ''
+      secret=$(pass computer/2monad/attic)
+      cat <<EOF
+      machine cache.2mon.ad
+      password $secret
+      EOF
+    '';
+    group = "wheel";
+    mode = "440";
+    publicKeys = [
+      alice
+      rlyeh
+    ];
+  };
+  "attic-config.age" = {
+    script = ''
+      secret=$(pass computer/2monad/attic)
+      cat <<EOF
+      default-server = "2monad"
+
+      [servers."2monad"]
+      endpoint = "https://cache.2mon.ad"
+      token = "$secret"
+      EOF
+    '';
+    group = "wheel";
+    mode = "440";
+    publicKeys = [
+      alice
+      rlyeh
+    ];
+  };
 }

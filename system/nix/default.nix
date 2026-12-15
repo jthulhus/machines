@@ -13,7 +13,7 @@
     };
   };
 
-  systemd.services.nix-daemon.serviceConfig = { 
+  systemd.services.nix-daemon.serviceConfig = {
     Delegate = true;
   };
 }

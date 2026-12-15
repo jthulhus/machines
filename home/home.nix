@@ -6,6 +6,7 @@ with lib;
     ./alacritty
     ./anki
     ./aseprite
+    ./attic
     ./backup
     ./battery
     ./beets

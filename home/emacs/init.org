@@ -778,7 +778,7 @@ Emacs... :/
 #+begin_src emacs-lisp :tangle no
   (use-package boogie-friends)
 #+end_src
-* Parenthesis balencing
+* Parenthesis balancing
 Automated balancing of parenthesis. Currently using smartparens over paredit because it handles
 better other programming languages than lisps.
 ** Paredit

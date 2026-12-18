@@ -11,6 +11,6 @@ in
     # pulseaudio
     soundScript
     pavucontrol
+    helvum
   ];
-  
 }

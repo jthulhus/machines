@@ -633,7 +633,19 @@ Typst's plugin handles very poorly paragraph filling, so let's make a function t
      (make-lsp-client :new-connection (lsp-stdio-connection '("tola" "lsp"))
                       :major-modes '(typst-ts-mode)
                       :server-id 'tola
-                      :priority -1)))
+                      :priority -1))
+    :config
+    (setf (alist-get 'typst typst-ts-indent-rules)
+  	(append '(((parent-is "term_body") parent-bol typst-ts-indent-offset))
+  		(alist-get 'typst typst-ts-indent-rules)))
+    (setq typst-ts-font-lock-settings
+          (append
+           typst-ts-font-lock-settings
+           (treesit-font-lock-rules
+            :language 'typst
+            :feature 'markup-basic
+            :override 'append
+            '((term term: (_)+ @bold))))))
 #+end_src
 #+begin_src emacs-lisp :tangle yes
   (use-package typst-preview

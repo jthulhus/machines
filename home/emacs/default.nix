@@ -102,7 +102,11 @@
           tree-sitter-scheme
           tree-sitter-scss
           tree-sitter-toml
-          tree-sitter-typst
+          ((tree-sitter-typst.override { generate = true; }).overrideAttrs (old: {
+            patches = (old.patches or []) ++ [
+              ./typst-grammar.patch
+            ];
+          }))
           tree-sitter-yaml
         ]))
       ];
@@ -162,7 +166,7 @@
     (hunspell.withDicts (dicts: with dicts; [
       en_US
     ]))
-    
+
     # Harper
     harper
   ];

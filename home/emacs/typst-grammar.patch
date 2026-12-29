@@ -1,0 +1,12 @@
+--- a/grammar.js
++++ b/grammar.js
+@@ -147,6 +147,9 @@
+       field('term', repeat($._markup)),
+       ':',
+       $._barrier,
++      field('body', $.term_body),
++    ),
++    term_body: $ => seq(
+       repeat($._markup),
+       $._termination,
+       optional($._indented)

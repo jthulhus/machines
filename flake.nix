@@ -39,6 +39,10 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    firefox-addons = {
+      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Extra Emacs packages
     lean4-mode = {
@@ -83,6 +87,7 @@
     , irif-vpn-cert
     , nix-index-database
     , trustd
+    , firefox-addons
     , self
     , ...
     } @ inputs:
@@ -106,6 +111,7 @@
       ];
       user-overlays = [
         emacs-overlay.overlay
+        firefox-addons.overlays.default
         (final: prev: {
           inherit lean4-mode kbd-mode typst-preview typst-ts-mode;
           stable = import nixpkgs-stable {
@@ -121,6 +127,7 @@
             doInstallCheck = false;
           });
           small-nix-index = nix-index-database.packages.${system}.nix-index-with-small-db;
+          build-ff-addon = firefox-addons.lib.${system}.buildFirefoxXpiAddon;
         })
       ];
     in

@@ -243,6 +243,22 @@ in {
         }
       ];
     };
+    browser = {
+      bindings = [
+        {
+          key.key = "j";
+          description = "jthulhu profile";
+          kind = "open";
+          command = "firefox";
+        }
+        {
+          key.key = "m";
+          description = "mala profile";
+          kind = "open";
+          command = "ff-mala";
+        }
+      ];
+    };
     screenshot = {
       col-size = 2;
       bindings = [
@@ -264,7 +280,8 @@ in {
         {
           key.key = "o";
           description = "select current monitor";
-          command = "exec grimshot save output - | swappy -f -, mode default";
+          kind = "open";
+          command = "grimshot save output - | swappy -f -";
         }
       ];
     };
@@ -297,9 +314,8 @@ in {
         }
         {
           key.key = "f";
-          kind = "open";
-          description = "Web Browser";
-          command = "firefox";
+          kind = "mode";
+          description = "browser";
         }
         {
           key = {

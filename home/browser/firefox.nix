@@ -1,27 +1,53 @@
 { config, pkgs, lib, ... }:
-{
+let
+  inherit (pkgs) build-ff-addon;
+  audio-only-for-youtube = build-ff-addon rec {
+    pname = "audio-only-for-youtube";
+    version = "0.2.0";
+    addonId = "{04c0e786-13ad-428f-8106-697cf0dc9701}";
+    url = "https://addons.mozilla.org/firefox/downloads/file/4495014/audio_only_for_youtube-${version}.xpi";
+    sha256 = "sha256-2rQDilrmVnz7gyFzx8GjXr6JFkjqCjlYHVuNau3NEDk=";
+    meta = with lib; {
+      license = licenses.mpl20;
+      mozPermissions = [
+        "storage"
+        "webRequest"
+        "declarativeNetRequest"
+        "*://*.youtube.com/*"
+        "*://*.youtube.com/embed*"
+      ];
+    };
+  };
+  xkcd-explainer = build-ff-addon rec {
+    pname = "xkcd-explainer";
+    version = "1.1resigned1";
+    addonId = "{eb72a218-9d4f-4ce0-8d6e-ad2204767c9b}";
+    url = "https://addons.mozilla.org/firefox/downloads/file/4276373/xkcd_explainer-${version}.xpi";
+    sha256 = "sha256-YtVKdxdyS64hbn/U+W4VSNAKjDcYfd3NcMQXvKPcMaA=";
+    meta = with lib; {
+      license = licenses.mit;
+      mozPermissions = [
+        "*://*.xkcd.com/*"
+      ];
+    };
+  };
+  core-addons = with pkgs.firefox-addons; [
+    browserpass
+    consent-o-matic
+    decentraleyes
+    privacy-badger
+    ublock-origin
+  ];
+in {
+  home.packages = [
+    (pkgs.writeShellScriptBin "ff-mala" ''
+      #!${pkgs.runtimeShell}
+      export PASSWORD_STORE_DIR="$HOME/em/o/stefano.frabetti/passwords"
+      exec firefox -P mala "$@"
+    '')
+  ];
   programs.firefox = {
     enable = true;
-    # /!\ Need NUR before proceeding.
-    # Also, `texzilla`, `video-download-helper` and `xkcd-explainer`
-    # do not exist yet.
-    # extensions = with pkgs.nur.rycee.firefox-addons; [
-    #   browserpass
-    #   bypass-paywalls-clean
-    #   clearurls
-    #   https-everywhere
-    #   linkhints
-    #   localcdn
-    #   privacy-badger
-    #   rust-search-extension
-    #   ublock-origin
-      
-    #   texzilla
-    #   video-download-helper
-    #   xkcd-explainer
-    # ] ++ [                      # Dictionaries
-    #   french-dictionary
-    # ];
     nativeMessagingHosts = with pkgs; [
       browserpass
     ];
@@ -39,27 +65,6 @@
       DisablePocket = true;
       DontCheckDefaultBrowser = true;
       DisplayBookmarksToolbar = "always";
-      ExtensionSettings =
-        let
-          inherit (lib) optional;
-          mk = { allow-private ? true }: name: {
-            install_url = "https://addons.mozilla.org/firefox/downloads/latest/${name}/latest.xpi";
-            installation_mode = "force_installed";
-            permissions = optional allow-private "internal:privateBrowsingAllowed";
-          }; in {
-            "browserpass@maximbaz.com" = mk {} "browserpass";
-            "gdpr@cavi.au.dk" = mk {} "consent-o-matic";
-            "dont-track-me-google@robwu.nl" = mk {} "dont-track-me-google";
-            "French-GC@grammalecte.net" = mk {} "grammalecte-fr";
-            "{6d85dea2-0fb4-4de3-9f8c-26bce9a2296}" = mk {} "link-cleaner";
-            "linkgopher@oooninja.com" = mk {} "link-gopher";
-            "linkhints@lydell.github.io" = mk {} "linkhints";
-            "jid1-MnnxcxisBPnSXQ@jetpack" = mk {} "privacy-badger17";
-            "uBlock0@raymondhill.net" = mk {} "ublock-origin";
-            "{f209234a-76f0-4735-9920-eb62507a54cd}" = mk {} "unpaywall";
-            "{b9db16a4-6edc-47ec-a1f4-b86292ed211d}" = mk {} "video-downloadhelper";
-            "{eb72a218-9d4f-4ce0-8d6e-ad2204767c9b}" = mk {} "xkcd-explainer";
-          };
       Preferences =
         let
           lock = Value: {
@@ -73,6 +78,7 @@
         };
     };
     profiles.jthulhu = {
+      id = 0;
       isDefault = true;
       name = "jthulhu";
       settings = {
@@ -83,21 +89,27 @@
         privateDefault = "ddg";
       };
       path = "jthulhu";
-      containersForce = true;
-      containers = {
-        em = {
-          icon = "fingerprint";
-          id = 1;
-          color = "yellow";
-          name = "em";
-        };
-        mala = {
-          icon = "pet";
-          id = 2;
-          color = "green";
-          name = "mala";
-        };
+      extensions.packages = with pkgs.firefox-addons; [
+        audio-only-for-youtube
+        unpaywall
+        video-downloadhelper
+        xkcd-explainer
+        youtube-no-translation
+      ] ++ core-addons;
+    };
+    profiles.mala = {
+      id = 1;
+      isDefault = false;
+      name = "mala";
+      settings = {
+        "ui.systemUsesDarkTheme" = 1;
       };
+      search = {
+        force = true;
+        privateDefault = "ddg";
+      };
+      path = "mala";
+      extensions.packages = core-addons;
     };
   };
 }

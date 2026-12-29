@@ -6,8 +6,7 @@ in {
   options = {
     my.battery-device = mkOption {
       type = with types; nullOr (enum [ "BAT0" "BAT1" ]);
-      description = "Which battery device to read from in the status bar.
-There should be `/sys/class/power_supply/<battery-device>`.";
+      description = "Which battery device to read from in the status bar.  There should be `/sys/class/power_supply/<battery-device>`.";
     };
     wm = {
       modes = mkOption {
